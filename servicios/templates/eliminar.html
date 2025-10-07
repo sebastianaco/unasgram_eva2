@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Servicio - Uñas Glam{% endblock %}
+{% block contenido %}
+<h2>Eliminar servicio</h2>
+<p>¿Seguro que quieres eliminar el servicio: "{{ servicio.nombre }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a href="{% url 'listar_servicios' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

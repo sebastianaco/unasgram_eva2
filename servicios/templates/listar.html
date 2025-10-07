@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titulo %}Servicios - Uñas Glam{% endblock %}
+{% block contenido %}
+<h2>Servicios disponibles</h2>
+<a href="{% url 'crear_servicio' %}" class="btn btn-primary mb-3"><i class="fas fa-plus"></i> Reservar Servicio</a>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for servicio in servicios %}
+        <tr>
+            <td>{{ servicio.nombre }}</td>
+            <td>{{ servicio.descripcion }}</td>
+            <td>${{ servicio.precio }}</td>
+            <td>
+                <a href="{% url 'eliminar_servicio' servicio.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No hay servicios disponibles.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
