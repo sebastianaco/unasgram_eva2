@@ -1,33 +1,72 @@
+{# Define el tipo de documento como HTML5. #}
 <!DOCTYPE html>
+{# Etiqueta raíz del documento, con el idioma definido como español. #}
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <title>{% block titulo %}Uñas Glam{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {# Define la codificación de caracteres como UTF-8 para soportar acentos y caracteres especiales. #}
+    <meta charset="UTF-8">
+    {# Asegura que la página se vea bien en dispositivos móviles, ajustando el ancho y la escala inicial. #}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {# Título de la pestaña del navegador. El bloque 'title' puede ser sobrescrito por las plantillas hijas. #}
+    <title>Uñas Glam - {% block title %}{% endblock %}</title>
+    {# Enlace a la hoja de estilos de Bootstrap desde un CDN para un diseño rápido y responsivo. #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {# Enlace a Font Awesome para usar iconos (como el de la marca). #}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {# Estilos CSS personalizados para la página. #}
     <style>
-      body { background: linear-gradient(135deg,#fbc2eb 0,#a6c1ee 100%); min-height:100vh; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
-      .navbar { background: linear-gradient(90deg,#d53369 0,#daae51 100%)!important; }
-      .navbar-brand { font-weight:bold; font-size:1.5rem; }
-      .content-wrapper { background:white; border-radius:15px; padding:30px; margin-top:30px; box-shadow:0 10px 30px rgba(0,0,0,0.2);}
-      .btn-primary { background:linear-gradient(90deg,#fbc2eb 0,#a6c1ee 100%); border:none; color:#643843;}
+        body { 
+            /* Fondo con un degradado lineal. */
+            background: linear-gradient(135deg,#fbc2eb 0,#a6c1ee 100%); 
+            /* Asegura que el cuerpo ocupe al menos toda la altura de la ventana. */
+            min-height: 100vh;
+        }
+        .navbar { 
+            /* Fondo con degradado para la barra de navegación. '!important' fuerza la aplicación de este estilo. */
+            background: linear-gradient(90deg,#d53369 0,#daae51 100%)!important; 
+        }
     </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark">
-  <div class="container">
-    <a class="navbar-brand" href="{% url 'inicio' %}"><i class="fas fa-hand-sparkles"></i> Uñas Glam</a>
-    <div class="collapse navbar-collapse">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="{% url 'inicio' %}"><i class="fas fa-home"></i> Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'listar_servicios' %}"><i class="fas fa-list"></i> Servicios</a></li>
-        <li class="nav-item"><a class="nav-link" href="{% url 'crear_servicio' %}"><i class="fas fa-plus-circle"></i> Reservar</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-<div class="container content-wrapper">
-    {% block contenido %}{% endblock %}
-</div>
+    {# Barra de navegación de Bootstrap, oscura y expandible en tamaños grandes. #}
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        {# Contenedor para centrar y alinear el contenido de la barra. #}
+        <div class="container">
+            {# Marca o logo del sitio, que enlaza a la página de inicio. #}
+            <a class="navbar-brand" href="{% url 'servicios:inicio' %}">
+                {# Icono de Font Awesome. #}
+                <i class="fas fa-hand-sparkles"></i> Uñas Glam
+            </a>
+            {# Botón que aparece en pantallas pequeñas para desplegar el menú (menú hamburguesa). #}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            {# Contenido de la barra de navegación que se colapsará en pantallas pequeñas. #}
+            <div class="collapse navbar-collapse" id="navbarNav">
+                {# Lista de enlaces de navegación. 'ms-auto' los alinea a la derecha. #}
+                <ul class="navbar-nav ms-auto">
+                    {# Elemento de la lista de navegación. #}
+                    <li class="nav-item">
+                        {# Enlace a la página de inicio. #}
+                        <a class="nav-link" href="{% url 'servicios:inicio' %}">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        {# Enlace a la lista de servicios. #}
+                        <a class="nav-link" href="{% url 'servicios:listar_servicios' %}">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        {# Enlace a la página para crear una reserva/servicio. #}
+                        <a class="nav-link" href="{% url 'servicios:crear_servicio' %}">Reservar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {# Bloque de contenido principal. Las plantillas hijas insertarán su contenido aquí. #}
+    {% block content %}{% endblock %}
+
+    {# Enlace al archivo JavaScript de Bootstrap (Bundle), necesario para componentes interactivos como el menú desplegable. #}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

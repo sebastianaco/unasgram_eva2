@@ -1,0 +1,35 @@
+{# Le indica a Django que esta plantilla debe usar 'base.html' como su plantilla principal. #}
+{# Heredará toda la estructura, CSS, y la barra de navegación de 'base.html'. #}
+{% extends 'base.html' %}
+
+{# Define el inicio de un bloque de contenido llamado 'content'. #}
+{# Todo lo que esté dentro de este bloque reemplazará el 'block content' en 'base.html'. #}
+{% block content %}
+{# Contenedor principal de Bootstrap para centrar y dar márgenes al contenido. 'mt-4' añade un margen superior. #}
+<div class="container mt-4">
+    {# Título principal de la página. #}
+    <h2>Detalle del Servicio</h2>
+
+    {# Componente 'card' de Bootstrap para mostrar la información de forma ordenada y visualmente atractiva. #}
+    <div class="card">
+        {# El cuerpo de la tarjeta, donde va el contenido principal. #}
+        <div class="card-body">
+            {# Título de la tarjeta. Muestra el atributo 'nombre' del objeto 'servicio' que la vista le pasó a la plantilla. #}
+            <h5 class="card-title">{{ servicio.nombre }}</h5>
+            {# Párrafo que muestra la descripción completa del servicio. #}
+            <p class="card-text">{{ servicio.descripcion }}</p>
+            {# Párrafo que muestra el precio del servicio. #}
+            <p class="card-text"><strong>Precio:</strong> ${{ servicio.precio }}</p>
+            {# Párrafo que muestra la duración en minutos del servicio. #}
+            <p class="card-text"><strong>Duración:</strong> {{ servicio.duracion }} minutos</p>
+            {# Botón para regresar a la lista de todos los servicios. `{% url %}` genera la URL dinámicamente. #}
+            <a href="{% url 'servicios:listar_servicios' %}" class="btn btn-secondary">Volver a la lista</a>
+            {# Botón para ir a la página de edición. Pasa la clave primaria (pk) del servicio para saber cuál editar. #}
+            <a href="{% url 'servicios:editar_servicio' servicio.pk %}" class="btn btn-warning">Editar Servicio</a>
+            {# Botón para ir a la página de confirmación de eliminación. También pasa la clave primaria (pk). #}
+            <a href="{% url 'servicios:eliminar_servicio' servicio.pk %}" class="btn btn-danger">Eliminar Servicio</a>
+        </div>
+    </div>
+</div>
+{# Cierra el bloque de contenido 'content'. #}
+{% endblock %}

@@ -1,11 +1,17 @@
 {% extends 'base.html' %}
-{% block titulo %}Reservar Servicio - Uñas Glam{% endblock %}
-{% block contenido %}
-<h2>Reservar un servicio</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-primary">Guardar</button>
-    <a href="{% url 'listar_servicios' %}" class="btn btn-secondary">Cancelar</a>
-</form>
+
+{% block title %}Reservar Servicio{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Reservar un servicio</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'servicios:listar_servicios' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
 {% endblock %}
+
+

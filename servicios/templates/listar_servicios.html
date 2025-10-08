@@ -1,0 +1,52 @@
+{# Hereda la estructura de 'base.html', incluyendo la barra de navegación y los estilos. #}
+{% extends 'base.html' %}
+
+{# Define el bloque de contenido que se insertará en 'base.html'. #}
+{% block content %}
+{# Contenedor principal de Bootstrap con un margen superior. #}
+<div class="container mt-4">
+    {# Título de la página con un margen inferior. #}
+    <h2 class="mb-4">Nuestros Servicios</h2>
+    
+    {# Comprueba si la variable 'servicios' (pasada desde la vista) contiene elementos. #}
+    {% if servicios %}
+        {# Sistema de rejilla (grid) de Bootstrap para organizar el contenido en filas y columnas. #}
+        <div class="row">
+            {# Inicia un bucle que recorre cada 'servicio' en la lista 'servicios'. #}
+            {% for servicio in servicios %}
+                {# Define una columna que ocupará 4 de 12 espacios en pantallas medianas o más grandes. 'mb-4' añade margen inferior. #}
+                <div class="col-md-4 mb-4">
+                    {# Componente 'card' de Bootstrap para mostrar cada servicio. #}
+                    <div class="card">
+                        {# Cuerpo de la tarjeta. #}
+                        <div class="card-body">
+                            {# Muestra el nombre del servicio. #}
+                            <h5 class="card-title">{{ servicio.nombre }}</h5>
+                            {# Muestra la descripción, truncada a 20 palabras para no ocupar mucho espacio. #}
+                            <p class="card-text">{{ servicio.descripcion|truncatewords:20 }}</p>
+                            {# Párrafo con detalles adicionales. #}
+                            <p class="card-text">
+                                {# Muestra el precio y la duración del servicio. #}
+                                <strong>Precio:</strong> ${{ servicio.precio }}<br>
+                                <strong>Duración:</strong> {{ servicio.duracion }} min.
+                            </p>
+                            {# Enlaces de acción para cada servicio. #}
+                            <a href="{% url 'servicios:detalle_servicio' servicio.pk %}" class="btn btn-info btn-sm">Ver detalles</a>
+                            <a href="{% url 'servicios:editar_servicio' servicio.pk %}" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="{% url 'servicios:eliminar_servicio' servicio.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </div>
+                    </div>
+                </div>
+            {# Finaliza el bucle 'for'. #}
+            {% endfor %}
+        </div>
+    {# Si la variable 'servicios' está vacía... #}
+    {% else %}
+        {# ...muestra un mensaje informativo. #}
+        <div class="alert alert-info">
+            No hay servicios disponibles en este momento.
+        </div>
+    {% endif %}
+</div>
+{# Finaliza el bloque de contenido. #}
+{% endblock %}

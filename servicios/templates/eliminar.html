@@ -1,11 +1,35 @@
+{# Le indica a Django que esta plantilla debe usar 'base.html' como su plantilla principal. #}
+{# Heredará toda la estructura, CSS, y la barra de navegación de 'base.html'. #}
 {% extends 'base.html' %}
-{% block titulo %}Eliminar Servicio - Uñas Glam{% endblock %}
-{% block contenido %}
-<h2>Eliminar servicio</h2>
-<p>¿Seguro que quieres eliminar el servicio: "{{ servicio.nombre }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Eliminar</button>
-    <a href="{% url 'listar_servicios' %}" class="btn btn-secondary">Cancelar</a>
-</form>
+
+{# Define el bloque 'title' que reemplazará el bloque del mismo nombre en 'base.html'. #}
+{# Esto cambia el título de la pestaña del navegador para esta página específica. #}
+{% block title %}Eliminar Servicio{% endblock %}
+
+{# Define el inicio de un bloque de contenido llamado 'content'. #}
+{# Todo lo que esté dentro de este bloque reemplazará el 'block content' en 'base.html'. #}
+{% block content %}
+{# Contenedor principal de Bootstrap. 'mt-4' añade un margen superior y 'text-center' centra el contenido. #}
+<div class="container mt-4 text-center">
+    {# Título principal de la página de confirmación. #}
+    <h2>Eliminar servicio</h2>
+    {# Párrafo de confirmación que pregunta al usuario si está seguro. #}
+    {# Muestra el nombre del servicio que se va a eliminar para evitar confusiones. #}
+    <p>¿Seguro que quieres eliminar el servicio: "{{ servicio.nombre }}"?</p>
+    
+    {# Formulario HTML que enviará la confirmación de eliminación. #}
+    {# 'method="post"' es crucial para realizar acciones que modifican datos en el servidor. #}
+    <form method="post">
+        {# Etiqueta de seguridad de Django para prevenir ataques CSRF (Cross-Site Request Forgery). #}
+        {# Es obligatoria en todos los formularios POST. #}
+        {% csrf_token %}
+        {# Botón de tipo 'submit'. Al hacer clic, envía el formulario. #}
+        {# La vista 'eliminar_servicio' procesará esta petición POST y eliminará el objeto. #}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        {# Botón que funciona como un enlace para cancelar la acción. #}
+        {# Redirige al usuario de vuelta a la lista de servicios sin hacer ningún cambio. #}
+        <a href="{% url 'servicios:listar_servicios' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{# Cierra el bloque de contenido 'content'. #}
 {% endblock %}

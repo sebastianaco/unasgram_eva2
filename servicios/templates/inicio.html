@@ -1,8 +1,13 @@
 {% extends 'base.html' %}
-{% block titulo %}Inicio - Uñas Glam{% endblock %}
-{% block contenido %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
 <div class="text-center">
-    <h1 class="display-4 mb-4"><i class="fas fa-hand-sparkles text-pink"></i> Bienvenida a Uñas Glam</h1>
-    <p class="lead">Sistema de reservas para servicios de manicure y estética de uñas.</p>
+    <h1>Bienvenida a Uñas Glam</h1>
+    <p class="lead">Tu centro de belleza para uñas</p>
+    <a href="{% url 'servicios:listar_servicios' %}" class="btn btn-primary btn-lg">
+        Ver Servicios
+    </a>
 </div>
 {% endblock %}
